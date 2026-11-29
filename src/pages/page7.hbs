@@ -291,12 +291,20 @@ dialog {width:min(700px,92vw);max-height:85vh;overflow:auto}
 / At 620px or narrower, stack the player groups. The inner Ard/Hand layout is set in the 550px rule above. */
 @media(max-width:620px){.entry.trio,.names.trio{grid-template-columns:1fr}.trio{gap:6px}th,td{padding:6px 4px}}
 
-/* Scoreboard: show each player's total below their name. */
+@media (max-width: 550px) {
+  #newFields fieldset .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+  
+/* 
+  Scoreboard: show each player's total below their name. 
 #scores .score strong {
   display: block;
 }
 
-/* Record round: put Ard and Hand side by side on phones. */
+/* Record round: put Ard and Hand side by side on phones. 
 @media (max-width: 550px) {
   #newFields fieldset .grid {
     display: grid;
@@ -304,7 +312,7 @@ dialog {width:min(700px,92vw);max-height:85vh;overflow:auto}
     gap: 8px;
   }
 }
-  
+  */
 </style>
 
 </head>
