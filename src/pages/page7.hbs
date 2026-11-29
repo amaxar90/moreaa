@@ -218,7 +218,7 @@ td button{
   }
   /* PHONE SCORE FIELD WIDTH: Ard and Hand stack in one full-width column. This applies to both entry and editing. */
   fieldset .grid{
-   grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
   th,td{
     padding:6px;
@@ -290,34 +290,11 @@ dialog {width:min(700px,92vw);max-height:85vh;overflow:auto}
 #result:not(:empty) {background:#e4f1e8;border-left:4px solid var(--green);padding:12px;font-weight:700}
 / At 620px or narrower, stack the player groups. The inner Ard/Hand layout is set in the 550px rule above. */
 @media(max-width:620px){.entry.trio,.names.trio{grid-template-columns:1fr}.trio{gap:6px}th,td{padding:6px 4px}}
-
-/*@media (max-width: 550px) {
-  #newFields fieldset .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-*/
-  
-/* 
-  Scoreboard: show each player's total below their name. */
-#scores .score strong {
-  display: block;
-}
-
-/* Record round: put Ard and Hand side by side on phones. */
-@media (max-width: 550px) {
-  #newFields fieldset .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-}
-
 </style>
 
 </head>
 <!-- Page header with developer credit and Palestinian flag. -->
-<body><header><div class="wrap"><div><h1>MORE Score Tracker V2.2</h1><p class="credit">Developed by Ammar A</p></div>
+<body><header><div class="wrap"><div><h1>MORE Score Tracker</h1><p class="credit">Developed by Ammar A</p></div>
 <div class="brand"><span class="flag" role="img" aria-label="Palestinian flag"></span></div></div></header>
 <main class="wrap">
   <!-- JavaScript fills these containers with the current totals and any win or tie. -->
