@@ -2,10 +2,12 @@
 
 <html lang="en">
 <head>
+<!-- The viewport setting lets the phone layout use the actual screen width. -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#153f35"><meta name="author" content="Ammar A">
 <title>MORE Score Tracker — Developed by Ammar A</title>
 <style>
+/* Shared theme: page colors, text size, and reusable CSS variables. */
 :root{
   font:16px/1.5 system-ui,sans-serif;
   color:#18352d;
@@ -20,11 +22,13 @@
 body{
   margin:0;
 }
+/* Center the page and leave space between the content and the screen edges. */
 .wrap{
   max-width:900px;
   margin:auto;
   padding:0 18px;
 }
+/* Header layout and heading typography. */
 header{
   background:var(--green);
   color:#faf5dd;
@@ -52,6 +56,7 @@ h1{
 main{
   padding-bottom:40px!important;
 }
+/* Panel backgrounds, borders, spacing, and supporting text. */
 section,details{
   background:#fffef9;
   border:1px solid var(--line);
@@ -68,6 +73,7 @@ p{
 .sub,small{
   color:#516559;
 }
+/* On wider screens, Ard and Hand share two equal columns inside each player’s box. */
 .grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -79,6 +85,7 @@ p{
   gap:8px;
   margin:15px 0;
 }
+/* Score card appearance and form labels. */
 .score{
   border-top:3px solid #679782;
   padding:8px;
@@ -103,6 +110,7 @@ input,select,button{
   font:inherit;
   max-width:100%;
 }
+/* Inputs fill their available column. This shared width also applies to names and the dealer selector. */
 input,select{
   width:100%;
   padding:10px;
@@ -112,6 +120,7 @@ input,select{
   border-radius:7px;
   min-height:45px;
 }
+/* Button styles and keyboard focus indicators. */
 button,summary{
   cursor:pointer;
 }
@@ -131,6 +140,7 @@ button:focus-visible,summary:focus-visible{
   outline:3px solid #aa8242;
   outline-offset:2px;
 }
+/* Each fieldset groups one player’s scores. The legend displays their name. */
 fieldset{
   border:1px solid var(--line);
   border-radius:8px;
@@ -156,6 +166,7 @@ legend{
 summary{
   font-weight:700;
 }
+/* Round history scrolls horizontally if its columns exceed the available width. */
 .scroll{
   overflow-x:auto;
 }
@@ -191,6 +202,7 @@ td button{
 [hidden]{
   display:none!important;
 }
+/* Phone layout at 550 CSS pixels or narrower. */
 @media(max-width:550px){
   .scores{
     grid-template-columns:1fr 1fr;
@@ -204,8 +216,9 @@ td button{
   .grid{
     gap:8px;
   }
+  /* PHONE SCORE FIELD WIDTH: Ard and Hand stack in one full-width column. This applies to both entry and editing. */
   fieldset .grid{
-    grid-template-columns:1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   th,td{
     padding:6px;
@@ -214,6 +227,7 @@ td button{
     padding:0 12px;
   }
 }
+/* Developer credit and branding. The flag uses three stripes and a red triangle. */
 .credit{
   font-size:.875rem;
   color:#d5e2d9;
@@ -243,6 +257,7 @@ td button{
 a{
   color:var(--green);
 }
+/* Edit dialog and the shaded background behind it. */
 dialog{
   width:min(360px,90vw);
   border:1px solid var(--line);
@@ -265,6 +280,7 @@ dialog::backdrop{
   }
 }
 
+/* MORE uses three seats. The later dialog rule gives the score editor additional room. /
 .trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0 }
 fieldset {min-width:0;margin:0}
 legend {overflow-wrap:anywhere}
@@ -272,25 +288,33 @@ legend {overflow-wrap:anywhere}
 td small,td strong {display:block}
 dialog {width:min(700px,92vw);max-height:85vh;overflow:auto}
 #result:not(:empty) {background:#e4f1e8;border-left:4px solid var(--green);padding:12px;font-weight:700}
+/ At 620px or narrower, stack the player groups. The inner Ard/Hand layout is set in the 550px rule above. */
 @media(max-width:620px){.entry.trio,.names.trio{grid-template-columns:1fr}.trio{gap:6px}th,td{padding:6px 4px}}
 </style>
 
 </head>
-<body><header><div class="wrap"><div><h1>MORE Score Tracker V2.1</h1><p class="credit">Developed by Ammar A</p></div>
+<!-- Page header with developer credit and Palestinian flag. -->
+<body><header><div class="wrap"><div><h1>MORE Score Tracker V2.2</h1><p class="credit">Developed by Ammar A</p></div>
 <div class="brand"><span class="flag" role="img" aria-label="Palestinian flag"></span></div></div></header>
 <main class="wrap">
+  <!-- JavaScript fills these containers with the current totals and any win or tie. -->
   <section><div class="row"><h2>Scoreboard</h2><small>Target · 3,100 points</small></div>
     <div class="trio" id="scores"></div><p id="result" role="status"></p>
   </section>
+  <!-- Player names are entered once and reused throughout the scorecard. -->
   <section><h2>Players</h2><div class="names trio" id="names"></div></section>
+  <!-- New-round form. JavaScript inserts the six score fields and optional dealer. -->
   <section><h2 id="next">Round 1</h2>
     <form id="entry"><div id="newFields"></div><div class="actions"><button>Record round</button></div></form>
   </section>
+  <!-- Each recorded round gets a row with its running totals and an Edit button. -->
   <section><h2>Round history</h2><p id="empty">Recorded rounds will appear here.</p>
     <div class="scroll"><table id="history" hidden><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
   </section>
+  <!-- Home navigation and the score reset control. -->
   <footer class="row"><a href="/">← Back to home</a><button class="alt" id="reset">Reset scores</button></footer>
 </main>
+<!-- Separate correction form so editing a round preserves any new-round draft. -->
 <dialog id="editor" aria-labelledby="editTitle">
   <h2 id="editTitle">Edit round</h2>
   <form id="correction"><div id="editFields"></div><div class="actions">
@@ -299,20 +323,24 @@ dialog {width:min(700px,92vw);max-height:85vh;overflow:auto}
 </dialog>
 <script>
 "use strict";
+// Three seat indexes identify players. Rounds are held in this tab; editing identifies the round being corrected.
 const byId = id => document.getElementById(id);
 const seats = [0, 1, 2];
 const rounds = [];
 let editing = null;
 
+// Create an element and assign its visible text and optional CSS class.
 function node(tag, text, className) {
 const item = document.createElement(tag);
 if (text !== undefined) item.textContent = text;
 if (className) item.className = className;
 return item;
 }
+// Use a seat label until the player has entered their name.
 function names() {
 return seats.map(i => byId("name" + i).value.trim() || "Player " + (i + 1));
 }
+// Build a labeled field. Numeric fields accept fractional scores.
 function input(label, id, type) {
 const wrapper = node("label", label);
 const field = node("input");
@@ -323,12 +351,14 @@ if (type === "number") field.step = "any";
 wrapper.append(field);
 return wrapper;
 }
+// Build matching entry and correction forms. The prefix gives each field a unique ID.
 function buildFields(prefix, container) {
 const players = node("div", undefined, "entry trio");
 seats.forEach(i => {
 const box = node("fieldset");
 const legend = node("legend");
 legend.id = prefix + "legend" + i;
+// The grid class on this container controls the layout of the Ard and Hand pair.
 const points = node("div", undefined, "grid");
 points.append(input("Ard", prefix + "ard" + i, "number"),
 input("Hand", prefix + "hand" + i, "number"));
@@ -341,6 +371,7 @@ select.id = prefix + "dealer";
 label.append(select);
 container.append(players, label);
 }
+// Update both forms after a name changes and keep the selected dealer seat.
 function refreshLabels() {
 const players = names();
 for (const prefix of ["new", "edit"]) {
@@ -354,6 +385,7 @@ select.add(new Option(players[i], String(i)));
 select.value = selected;
 }
 }
+// Read the three Ard/Hand pairs and the optional dealer from the specified form.
 function readRound(prefix) {
 return {
 points: seats.map(i => ({
@@ -363,6 +395,7 @@ hand: byId(prefix + "hand" + i).valueAsNumber
 dealer: byId(prefix + "dealer").value
 };
 }
+// Calculate each player’s running total after every round, including any corrected round.
 function cumulative(history) {
 let totals = [0, 0, 0];
 return history.map(round => {
@@ -370,12 +403,14 @@ totals = round.points.map(({ard, hand}, i) => totals[i] + (ard + hand));
 return totals;
 });
 }
+// Once the highest total reaches 3,100, announce the leader or all tied leaders.
 function winner(totals, players) {
 const top = Math.max(...totals);
 if (top < 3100) return "";
 const leaders = players.filter((_, i) => totals[i] === top);
 return leaders.length === 1 ? leaders[0] + " wins!" : "Tie: " + leaders.join(" & ");
 }
+// Refresh the scoreboard, winner message, next round number, and history from the recorded rounds.
 function render() {
 const players = names();
 const sums = cumulative(rounds);
@@ -390,6 +425,7 @@ byId("next").textContent = "Round " + (rounds.length + 1);
 byId("head").replaceChildren(...["Round", ...players, "Dealer", "Edit"].map(s => node("th", s)));
 const rows = byId("rows");
 rows.replaceChildren();
+// Each Edit button remembers its own round index, even after another round is added.
 rounds.forEach((round, r) => {
 const row = rows.insertRow();
 row.append(node("th", r + 1));
@@ -407,6 +443,7 @@ byId("history").hidden = !rounds.length;
 byId("empty").hidden = !!rounds.length;
 return totals;
 }
+// Copy the selected round into the editor. Changes take effect when the correction is saved.
 function openEditor(index) {
 editing = index;
 const round = rounds[index];
@@ -418,6 +455,7 @@ byId("edithand" + i).value = hand;
 byId("editdealer").value = round.dealer;
 byId("editor").showModal();
 }
+// Check the proposed history before committing a new or corrected round.
 function commit(prefix, index) {
 const draft = readRound(prefix);
 const updated = rounds.slice();
@@ -427,15 +465,18 @@ window.alert("These points exceed the supported numeric range.");
 return false;
 }
 rounds[index] = draft;
+// Refresh the displayed totals and show the result popup if the winning threshold is met.
 const totals = render();
 const result = byId("result").textContent;
 if (result) window.alert(result + "\n\nWinning score: " + Math.max(...totals).toLocaleString());
 return true;
 }
+// Build the input fields once and connect the page controls.
 for (const i of seats) byId("names").append(input("Player " + (i + 1), "name" + i, "text"));
 buildFields("new", byId("newFields"));
 buildFields("edit", byId("editFields"));
 byId("names").oninput = () => { refreshLabels(); render(); };
+// Recording a round requires three names. Clear the score inputs after a successful save.
 byId("entry").onsubmit = event => {
 event.preventDefault();
 for (const i of seats) {
@@ -452,18 +493,22 @@ byId("entry").reset();
 byId("neward0").focus();
 }
 };
+// Save into the selected round’s original position and then close the editor.
 byId("correction").onsubmit = event => {
 event.preventDefault();
 if (editing !== null && commit("edit", editing)) byId("editor").close();
 };
+// Cancel closes the dialog; closing it clears the selected round index.
 byId("cancel").onclick = () => byId("editor").close();
 byId("editor").onclose = () => { editing = null; };
+// Confirm before clearing the history. The name fields are outside the form being reset.
 byId("reset").onclick = () => {
 if (rounds.length && !confirm("Clear all rounds and keep the player names?")) return;
 rounds.length = 0;
 byId("entry").reset();
 render();
 };
+// Populate the initial labels and draw the empty scoreboard.
 refreshLabels();
 render();
 </script>
